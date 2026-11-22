@@ -48,50 +48,26 @@
 }
 
 @font-face {
-    font-family: "Iosevka Aile";
-    src: url("/fonts/iosevka-aile-regular.woff2") format("woff2");
+    font-family: "Iosevka";
+    src: url("/fonts/iosevka-regular.woff2") format("woff2");
     font-style: normal;
     font-weight: 400;
     font-display: swap;
 }
 
 @font-face {
-    font-family: "Iosevka Aile";
-    src: url("/fonts/iosevka-aile-italic.woff2") format("woff2");
-    font-style: italic;
-    font-weight: 400;
-    font-display: swap;
-}
-
-@font-face {
-    font-family: "Iosevka Aile";
-    src: url("/fonts/iosevka-aile-medium.woff2") format("woff2");
+    font-family: "Iosevka";
+    src: url("/fonts/iosevka-medium.woff2") format("woff2");
     font-style: normal;
     font-weight: 500;
     font-display: swap;
 }
 
 @font-face {
-    font-family: "Iosevka Aile";
-    src: url("/fonts/iosevka-aile-semibold.woff2") format("woff2");
+    font-family: "Iosevka";
+    src: url("/fonts/iosevka-semibold.woff2") format("woff2");
     font-style: normal;
     font-weight: 600;
-    font-display: swap;
-}
-
-@font-face {
-    font-family: "Iosevka Aile";
-    src: url("/fonts/iosevka-aile-bold.woff2") format("woff2");
-    font-style: normal;
-    font-weight: 700;
-    font-display: swap;
-}
-
-@font-face {
-    font-family: "Iosevka";
-    src: url("/fonts/iosevka-regular.woff2") format("woff2");
-    font-style: normal;
-    font-weight: 400;
     font-display: swap;
 }
 
@@ -128,7 +104,7 @@
         --theme-selection-fg: var(--theme-text);
         --theme-border: #3f3f3f;      /* MatchParen [bg+3, bg-3] */
         --font-mono: "Iosevka", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-        --font-sans: "Iosevka Aile", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        --font-sans: var(--font-mono);
         --font-serif: "Iosevka Etoile", ui-serif, "Iowan Old Style", Georgia, serif;
         --nvim-divider-pattern: "- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -";
     }
@@ -530,11 +506,18 @@
         @apply leading-7;
     }
 
+    /* Justify only where lines are long enough; on phones (~35 chars/line) it opens rivers, so stay ragged-right there. */
     .justified {
         hyphenate-limit-chars: 7 3 3;
         hyphens: auto;
-        text-align: justify;
+        text-align: left;
         text-wrap: pretty;
+    }
+
+    @media (min-width: 640px) {
+        .justified {
+            text-align: justify;
+        }
     }
 
     .post-content {
