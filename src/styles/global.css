@@ -506,18 +506,11 @@
         @apply leading-7;
     }
 
-    /* Justify only where lines are long enough; on phones (~35 chars/line) it opens rivers, so stay ragged-right there. */
+    /* No `text-wrap: pretty`: WebKit's version shortens lines and skips hyphenation, which leaves big gaps on phones. */
     .justified {
         hyphenate-limit-chars: 7 3 3;
         hyphens: auto;
-        text-align: left;
-        text-wrap: pretty;
-    }
-
-    @media (min-width: 640px) {
-        .justified {
-            text-align: justify;
-        }
+        text-align: justify;
     }
 
     .post-content {
