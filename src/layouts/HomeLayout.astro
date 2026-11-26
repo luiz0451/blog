@@ -17,11 +17,11 @@ const links = [
             <div class="mb-4 lg:absolute lg:top-0 lg:right-full lg:mb-0 lg:mr-16">
                 <nav class="flex flex-row flex-wrap gap-x-4 gap-y-1 lg:flex-col lg:gap-y-2" aria-label="Principal">
                     {links.map(({ href, label }) => (
-                        <a href={href} class="text-(--theme-text) underline underline-offset-4 visited:text-(--theme-text) hover:text-(--theme-link)">{label}</a>
+                        <a href={href} class="nav-link">{label}</a>
                     ))}
                 </nav>
             </div>
-            <div class="reading justified [&>p+p]:mt-4">
+            <div class="[&>p+p]:mt-4">
                 <slot />
             </div>
             <p class="post-signoff mt-6 text-left italic">YOU'RE GONNA CARRY THAT WEIGHT.</p>

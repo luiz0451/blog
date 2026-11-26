@@ -7,7 +7,6 @@ interface Props {
 }
 
 const { posts } = Astro.props;
-const tagClass = (index: number) => `tag-link-${index % 6}`;
 ---
 
 <ul class="space-y-5">
@@ -19,8 +18,8 @@ const tagClass = (index: number) => `tag-link-${index % 6}`;
                     <>
                         <span class="meta-separator">·</span>
                         <div class="flex flex-wrap gap-x-2">
-                            {post.data.tags.map((tag, index) => (
-                                <a href={`/tags/${tag}/`} class={tagClass(index)}>#{tag}</a>
+                            {post.data.tags.map((tag) => (
+                                <a href={`/tags/${tag}/`} class="tag-link">#{tag}</a>
                             ))}
                         </div>
                     </>

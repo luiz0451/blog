@@ -6,122 +6,31 @@
     font-display: swap;
 }
 
-/* Iosevka 34.9.1 (OFL, see /fonts/iosevka-LICENSE.md), subset to Latin, punctuation, arrows, math and box drawing. */
-@font-face {
-    font-family: "Iosevka Etoile";
-    src: url("/fonts/iosevka-etoile-regular.woff2") format("woff2");
-    font-style: normal;
-    font-weight: 400;
-    font-display: swap;
-}
-
-@font-face {
-    font-family: "Iosevka Etoile";
-    src: url("/fonts/iosevka-etoile-italic.woff2") format("woff2");
-    font-style: italic;
-    font-weight: 400;
-    font-display: swap;
-}
-
-@font-face {
-    font-family: "Iosevka Etoile";
-    src: url("/fonts/iosevka-etoile-medium.woff2") format("woff2");
-    font-style: normal;
-    font-weight: 500;
-    font-display: swap;
-}
-
-@font-face {
-    font-family: "Iosevka Etoile";
-    src: url("/fonts/iosevka-etoile-semibold.woff2") format("woff2");
-    font-style: normal;
-    font-weight: 600;
-    font-display: swap;
-}
-
-@font-face {
-    font-family: "Iosevka Etoile";
-    src: url("/fonts/iosevka-etoile-bold.woff2") format("woff2");
-    font-style: normal;
-    font-weight: 700;
-    font-display: swap;
-}
-
-@font-face {
-    font-family: "Iosevka";
-    src: url("/fonts/iosevka-regular.woff2") format("woff2");
-    font-style: normal;
-    font-weight: 400;
-    font-display: swap;
-}
-
-@font-face {
-    font-family: "Iosevka";
-    src: url("/fonts/iosevka-medium.woff2") format("woff2");
-    font-style: normal;
-    font-weight: 500;
-    font-display: swap;
-}
-
-@font-face {
-    font-family: "Iosevka";
-    src: url("/fonts/iosevka-semibold.woff2") format("woff2");
-    font-style: normal;
-    font-weight: 600;
-    font-display: swap;
-}
-
-@font-face {
-    font-family: "Iosevka";
-    src: url("/fonts/iosevka-bold.woff2") format("woff2");
-    font-style: normal;
-    font-weight: 700;
-    font-display: swap;
-}
-
 @import "tailwindcss";
 
 @layer base {
-    /*
-     * seoul256 (junegunn/seoul256.vim): dark at g:seoul256_background = 233 (darkest),
-     * light at 256 (lightest), picked by the OS scheme. Values are the plugin's default
-     * xterm-256 -> RGB map; each var notes the Vim highlight group it mirrors as [dark, light].
-     */
+    /* Dark: seoul256 (233) with the stronger tones of the same palette (168 pink for links).
+     * Fonts: Infima defaults, as used by the Anubis docs (anubis.techaro.lol/docs); system fonts, nothing downloaded. */
     :root {
         color-scheme: light dark;
-        --theme-bg: #171717;          /* Normal bg [233, 256] */
-        --theme-bg-muted: #252525;    /* IndentGuidesEven [bg+1, bg-1] */
-        --theme-bg-subtle: #727272;   /* NonText [59, 145] */
-        --theme-text: #d9d9d9;        /* Normal fg [252, 239] */
-        --theme-text-subtle: #bfbfbf; /* [249, 241] */
-        --theme-heading: #e0bebc;     /* Title [181, 88] */
-        --theme-accent: #98bc99;      /* Statement [108, 66] */
-        --theme-link: #e0bebc;        /* Underlined [181, 168] */
-        --theme-visited: #e09b99;     /* diffRemoved [174, 131] */
-        --theme-active: #ffbd98;      /* Special [216, 173] */
-        --theme-orange: #e19972;      /* ModeMsg [173, 173] */
-        --theme-selection-bg: #007173; /* Visual [23, 152] */
-        --theme-selection-fg: var(--theme-text);
-        --theme-border: #3f3f3f;      /* MatchParen [bg+3, bg-3] */
-        --font-mono: "Iosevka", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-        --font-sans: var(--font-mono);
-        --font-serif: "Iosevka Etoile", ui-serif, "Iowan Old Style", Georgia, serif;
-        --nvim-divider-pattern: "- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -";
+        --theme-bg: #171717;
+        --theme-bg-muted: #252525;
+        --theme-text: #ededed;
+        --theme-text-subtle: #a3a3a3;
+        --theme-link: #e17899;
+        --theme-selection-bg: #007173;
+        --theme-border: #3f3f3f;
+        --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, Cantarell, "Noto Sans", sans-serif, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+        --font-mono: SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
     }
 
     @media (prefers-color-scheme: light) {
         :root {
             --theme-bg: #ffffff;
-            --theme-bg-muted: #f1f1f1;
-            --theme-bg-subtle: #bdbdbd;
-            --theme-text: #616161;
-            --theme-text-subtle: #757575;
-            --theme-heading: #9b1300;
-            --theme-accent: #719899;
-            --theme-link: #e17899;
-            --theme-visited: #be7572;
-            --theme-active: #be7572;
-            --theme-orange: #e19972;
+            --theme-bg-muted: #f3f3f3;
+            --theme-text: #2b2b2b;
+            --theme-text-subtle: #6b6b6b;
+            --theme-link: #9b1300;
             --theme-selection-bg: #bcdede;
             --theme-border: #e1e1e1;
         }
@@ -135,20 +44,13 @@
         background-color: var(--theme-bg);
         color: var(--theme-text);
         font-family: var(--font-sans);
-        font-weight: 400;
+        line-height: 1.6;
         @apply min-h-screen;
     }
 
-    @media (max-width: 640px) {
-        html {
-            font-size: 14px;
-        }
-    }
-
-
     ::selection {
         background-color: var(--theme-selection-bg);
-        color: var(--theme-selection-fg);
+        color: var(--theme-text);
     }
 
     h1,
@@ -157,34 +59,21 @@
     h4,
     h5,
     h6 {
-        color: var(--theme-heading);
+        font-weight: 600;
+        letter-spacing: -0.01em;
+        line-height: 1.25;
     }
 
     h1 {
-        @apply text-3xl leading-tight;
-        font-weight: 600;
+        @apply text-2xl;
     }
 
     h2 {
-        @apply text-2xl leading-tight;
-        font-weight: 500;
+        @apply text-xl;
     }
 
     h3 {
-        @apply text-xl leading-tight;
-        font-weight: 500;
-    }
-
-    /* Reading text is serif; interface (nav, meta, tags, footer, labels) stays sans; mono is code and dividers only. */
-    h1,
-    h2,
-    h3,
-    .reading,
-    .post-content,
-    .tldr,
-    .post-title-link,
-    .update-title {
-        font-family: var(--font-serif);
+        @apply text-lg;
     }
 
     strong,
@@ -192,74 +81,20 @@
         font-weight: 600;
     }
 
-    @media (max-width: 640px) {
-        h1 {
-            font-size: clamp(1.375rem, 6.25vw, 1.75rem);
-        }
-
-        h2 {
-            font-size: clamp(1.25rem, 5vw, 1.5rem);
-        }
-
-        h3 {
-            font-size: clamp(1.125rem, 4.5vw, 1.25rem);
-        }
-    }
-
     a {
         color: var(--theme-link);
-    }
-
-    a {
         text-decoration: underline;
         text-underline-offset: 0.15em;
-    }
-
-    a:hover {
-        @apply underline;
-    }
-
-    .nav-link--active {
-        color: var(--theme-accent);
-        text-decoration: underline;
-        text-underline-offset: 0.15em;
-    }
-
-    a:visited {
-        color: var(--theme-visited);
-    }
-
-    a:active {
-        color: var(--theme-active);
     }
 
     hr {
         border: 0;
-        color: var(--theme-text-subtle);
-        font-family: var(--font-mono);
-        font-size: 1.125rem;
-        height: 1.125rem;
-        line-height: 1.125rem;
-        overflow: hidden;
-        text-align: center;
-        white-space: normal;
-        word-spacing: -0.65em;
-    }
-
-    hr::before {
-        content: var(--nvim-divider-pattern);
+        border-top: 1px solid var(--theme-border);
     }
 
     code,
     pre {
-        color: var(--theme-text);
         font-family: var(--font-mono);
-        font-weight: 400;
-    }
-
-    code,
-    .expressive-code {
-        font-weight: 400;
     }
 
     img,
@@ -271,46 +106,6 @@
 }
 
 @layer components {
-    .surface-divider {
-        border-color: var(--theme-border);
-    }
-
-    .nvim-divider {
-        position: relative;
-    }
-
-    .nvim-divider > :not([hidden]) {
-        position: relative;
-    }
-
-    .nvim-divider::before,
-    .nvim-divider::after,
-    .nvim-divider > :not([hidden]) ~ :not([hidden])::before {
-        color: var(--theme-text-subtle);
-        content: var(--nvim-divider-pattern);
-        font-family: var(--font-mono);
-        font-size: 1.125rem;
-        height: 1.125rem;
-        inset-inline: 0;
-        line-height: 1.125rem;
-        overflow: hidden;
-        position: absolute;
-        text-align: center;
-        white-space: normal;
-        word-spacing: -0.65em;
-    }
-
-    .nvim-divider::before,
-    .nvim-divider > :not([hidden]) ~ :not([hidden])::before {
-        top: 0;
-        transform: translateY(-50%);
-    }
-
-    .nvim-divider::after {
-        bottom: 0;
-        transform: translateY(50%);
-    }
-
     /* The IBICT logo is dark navy and vanishes on the dark bg: lift its brightness there. */
     @media (prefers-color-scheme: dark) {
         .experience-logo[src$="ibict.png"] { filter: brightness(2.6); }
@@ -336,14 +131,21 @@
         font-weight: 700;
     }
 
+    .nav-link {
+        color: var(--theme-text);
+    }
+
+    .nav-link:hover {
+        color: var(--theme-link);
+    }
+
     .tldr {
-        border-left: 2px solid var(--theme-text-subtle);
+        border-left: 2px solid var(--theme-border);
         padding-left: 1rem;
     }
 
     .tldr-label {
         color: var(--theme-text-subtle);
-        font-family: var(--font-sans);
         font-size: 0.8125rem;
     }
 
@@ -371,7 +173,7 @@
     .gallery-card {
         display: flex;
         flex-direction: column;
-        border: 1px solid var(--theme-bg-subtle);
+        border: 1px solid var(--theme-border);
     }
 
     .gallery-media {
@@ -414,7 +216,7 @@
 
     .gallery-caption {
         flex: 1;
-        border-top: 1px solid var(--theme-bg-subtle);
+        border-top: 1px solid var(--theme-border);
         padding: 0.625rem 0.75rem;
     }
 
@@ -431,15 +233,15 @@
         gap: 1rem;
     }
 
-    .gallery-media-full {
-        border: 1px solid var(--theme-bg-subtle);
+    .gallery-media-full,
+    .gallery-image-full {
+        border: 1px solid var(--theme-border);
     }
 
     .gallery-image-full {
         display: block;
         max-width: 100%;
         height: auto;
-        border: 1px solid var(--theme-bg-subtle);
     }
 
     .gallery-page-caption {
@@ -448,76 +250,38 @@
         gap: 0.25rem;
     }
 
-    .gallery-back {
-        color: var(--theme-text);
-        font-weight: 500;
-        text-decoration: underline;
-        text-underline-offset: 4px;
-    }
-
     .meta-line {
         color: var(--theme-text-subtle);
-        font-weight: 500;
+        font-size: 0.875rem;
         @apply flex flex-wrap items-center gap-x-2 gap-y-1;
     }
 
-    nav a,
-    footer {
-        font-weight: 500;
-    }
-
-    .meta-separator {
-        color: var(--theme-bg-subtle);
-    }
-
-    .post-title-link {
-        color: var(--theme-text);
-        font-weight: 600;
-    }
-
+    .post-title-link,
     .update-title {
+        color: var(--theme-text);
         font-weight: 600;
     }
 
     .draft-note {
-        color: var(--theme-orange);
-        font-family: var(--font-sans);
+        color: var(--theme-text-subtle);
         font-size: 0.875rem;
-        font-weight: 500;
     }
 
-    .tag-link-0,
-    .tag-link-1,
-    .tag-link-2,
-    .tag-link-3,
-    .tag-link-4,
-    .tag-link-5 {
-        color: var(--theme-link);
-        font-weight: 500;
+    .tag-link {
+        color: var(--theme-text-subtle);
     }
 
     .post-content > * + * {
         @apply mt-4;
     }
 
-    .post-content p,
-    .post-content li,
-    .post-content blockquote {
-        @apply leading-7;
-    }
-
-    /* No `text-wrap: pretty`: WebKit's version shortens lines and skips hyphenation, which leaves big gaps on phones. */
-    .justified {
-        hyphenate-limit-chars: 7 3 3;
-        hyphens: auto;
-        text-align: justify;
-    }
-
     .post-content {
+        line-height: 1.75;
         overflow-wrap: anywhere;
     }
 
     .post-content :is(h2, h3) {
+        @apply mt-10;
         scroll-margin-top: 1.5rem;
     }
 
@@ -526,29 +290,8 @@
         @apply pl-6;
     }
 
-    .list-asterisk,
     .post-content ul {
-        list-style: none;
-    }
-
-    .list-asterisk > li,
-    .post-content ul > li {
-        position: relative;
-    }
-
-    .list-asterisk > li::before,
-    .post-content ul > li::before {
-        content: "•";
-        position: absolute;
-        top: 0;
-    }
-
-    .list-asterisk > li::before {
-        inset-inline-start: -1.25em;
-    }
-
-    .post-content ul > li::before {
-        inset-inline-start: -1.5em;
+        @apply list-disc;
     }
 
     .post-content ol {
@@ -560,10 +303,9 @@
     }
 
     .post-content blockquote {
-        background-color: var(--theme-bg-muted);
-        border-left: 2px solid var(--theme-accent);
-        color: var(--theme-text);
-        @apply px-4 py-3 italic;
+        border-left: 2px solid var(--theme-border);
+        color: var(--theme-text-subtle);
+        @apply pl-4;
     }
 
     .post-content pre,
@@ -572,11 +314,11 @@
     }
 
     .post-content :not(pre) > code {
-        @apply px-1.5 py-0.5;
+        font-size: 0.9em;
+        @apply px-1 py-0.5;
     }
 
     .post-content pre {
-        text-align: left;
         @apply overflow-x-auto p-4;
     }
 
@@ -650,14 +392,6 @@
         @apply my-6;
     }
 
-    .post-content img {
-        border: 1.5px solid var(--theme-border);
-    }
-
-    .post-content img.gif-emoji {
-        border: 0;
-    }
-
     .post-content figure img {
         display: block;
         margin-inline: auto;
@@ -665,6 +399,8 @@
 
     .post-content figcaption {
         color: var(--theme-text-subtle);
+        font-size: 0.875rem;
+        text-align: center;
         @apply mt-2;
     }
 
@@ -682,6 +418,6 @@
 
     .post-content th {
         background-color: var(--theme-bg-muted);
-        color: var(--theme-accent);
+        font-weight: 600;
     }
 }

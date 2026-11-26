@@ -13,7 +13,7 @@ const items = headings;
     <nav class="post-toc" aria-label="índice do post">
         <p>Índice</p>
 
-        <ul class="list-asterisk">
+        <ul class="list-disc">
             {items.map(({ depth, slug, text }) => (
                 <li class="post-toc-item" style={`margin-inline-start: ${(depth - 1) * 1.25}rem;`}>
                     <a href={`#${slug}`}>{text}</a>
@@ -39,7 +39,7 @@ const items = headings;
 
 
     .post-toc-item a:focus-visible {
-        outline: 2px solid var(--theme-accent);
+        outline: 2px solid var(--theme-link);
         outline-offset: 0.2rem;
     }
 </style>

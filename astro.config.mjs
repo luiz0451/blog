@@ -16,7 +16,7 @@ import { glossarySchema } from "./src/schemas/glossary.ts";
  * @typedef {import("hast").Root} HastRoot
  */
 
-const codeFontStack = '"Iosevka", ui-monospace, "SF Mono", Menlo, Consolas, monospace';
+const codeFontStack = 'SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace';
 const site = "https://blog.luizlab.com.br";
 
 /**
