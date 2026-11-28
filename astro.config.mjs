@@ -271,5 +271,9 @@ export default defineConfig({
     remarkPlugins: [remarkMath],
     rehypePlugins: [rehypeKatex, rehypeImageCaptions, rehypeGlossary, rehypeExternalLinks],
   },
+  image: {
+    // Video thumbnails (YouTube, Vimeo) are optimized at build like local images.
+    domains: ["i.ytimg.com", "i.vimeocdn.com"],
+  },
   site,
 });

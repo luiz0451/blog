@@ -1,5 +1,7 @@
 ---
+import { Image } from "astro:assets";
 import BaseLayout from "@layouts/BaseLayout.astro";
+import cowboyBebop from "../assets/img/cowboybebop-cowboy-bebop.gif";
 ---
 
 <BaseLayout
@@ -7,10 +9,11 @@ import BaseLayout from "@layouts/BaseLayout.astro";
     description="Esta página não existe."
 >
     <section class="flex min-h-[50vh] w-full flex-col items-center justify-center text-center">
-        <img
-            src="/cowboybebop-cowboy-bebop.gif"
+        <Image
+            src={cowboyBebop}
             alt="Cena de Cowboy Bebop"
             class="mb-6 w-full max-w-sm"
+            loading="eager"
         />
         <h1>404</h1>
         <p class="mt-2">Essa página infelizmente não existe.</p>

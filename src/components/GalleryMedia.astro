@@ -38,7 +38,7 @@ const thumbnail = !full && video ? await videoThumbnail(video) : null;
         {video ? (
             <>
                 {thumbnail ? (
-                    <img src={thumbnail} alt="" class="gallery-media" loading="lazy" decoding="async" />
+                    <Image src={thumbnail} alt="" width={800} height={450} class="gallery-media" loading="lazy" />
                 ) : video.kind === "file" ? (
                     <video class="gallery-media" src={`${video.src}#t=0.1`} preload="metadata" muted playsinline tabindex="-1"></video>
                 ) : (
