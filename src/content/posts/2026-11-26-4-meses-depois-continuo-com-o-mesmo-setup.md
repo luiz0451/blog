@@ -3,7 +3,7 @@ title: "4 meses depois, os dotfiles resistiram?"
 description: "Minha experiência usando durante 4 meses as mesmas configurações"
 tldr: false
 date: 2026-11-26
-publishDate: 2026-11-26
+publishDate: 2026-11-28
 draft: false
 tags: ["setup", "tbt"]
 ---
