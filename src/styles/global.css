@@ -6,11 +6,35 @@
     font-display: swap;
 }
 
+@font-face {
+    font-family: "American Typewriter";
+    src: local("American Typewriter"), url("/fonts/AmericanTypewriter-Regular.ttf") format("truetype");
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "American Typewriter";
+    src: url("/fonts/AmericanTypewriter-Medium.otf") format("opentype");
+    font-style: normal;
+    font-weight: 500 700;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "American Typewriter";
+    src: url("/fonts/AmericanTypewriter-MediumItalic.woff2") format("woff2");
+    font-style: italic;
+    font-weight: 400 700;
+    font-display: swap;
+}
+
 @import "tailwindcss";
 
 @layer base {
     /* Dark: seoul256 (233) with the stronger tones of the same palette (168 pink for links).
-     * Fonts: American Typewriter (macOS system font) for text, system mono for code. */
+     * Fonts: American Typewriter (self-hosted) for text, system mono for code. */
     :root {
         color-scheme: light dark;
         --theme-bg: #171717;
