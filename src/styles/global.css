@@ -6,11 +6,43 @@
     font-display: swap;
 }
 
+@font-face {
+    font-family: "Courier Prime";
+    src: url("/fonts/CourierPrime-Regular.ttf") format("truetype");
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Courier Prime";
+    src: url("/fonts/CourierPrime-Italic.ttf") format("truetype");
+    font-style: italic;
+    font-weight: 400;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Courier Prime";
+    src: url("/fonts/CourierPrime-Bold.ttf") format("truetype");
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Courier Prime";
+    src: url("/fonts/CourierPrime-BoldItalic.ttf") format("truetype");
+    font-style: italic;
+    font-weight: 700;
+    font-display: swap;
+}
+
 @import "tailwindcss";
 
 @layer base {
     /* Dark: seoul256 (233) with the stronger tones of the same palette (168 pink for links).
-     * Fonts: Infima defaults, as used by the Anubis docs (anubis.techaro.lol/docs); system fonts, nothing downloaded. */
+     * Fonts: Courier Prime (self-hosted, OFL) for text, Monaco for code. */
     :root {
         color-scheme: light dark;
         --theme-bg: #171717;
@@ -20,8 +52,8 @@
         --theme-link: #e17899;
         --theme-selection-bg: #007173;
         --theme-border: #3f3f3f;
-        --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, Cantarell, "Noto Sans", sans-serif, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
-        --font-mono: SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+        --font-sans: "Courier Prime", "Courier New", Courier, monospace;
+        --font-mono: Monaco, SFMono-Regular, Menlo, Consolas, "Liberation Mono", "Courier New", monospace;
     }
 
     @media (prefers-color-scheme: light) {
